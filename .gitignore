@@ -1,17 +1,39 @@
-# Power BI Desktop cache and local settings
-**/.pbi/
-**/cache.abf
-**/localSettings.json
-
-# Power BI binary files - keep outside Git
+﻿# Power BI binary backups
 *.pbix
 *.pbit
 
-# Temporary files
+# Power BI local cache and settings
+**/.pbi/
+**/cache.abf
+**/localSettings.json
+**/editorSettings.json
+
+# Original Databricks exports
+/Databricks file/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files and logs
+*.tmp
+*.log
 ~$*
-
-# Original Databricks exports
-/Databricks file/
-
-# Original Databricks exports
-/Databricks file/

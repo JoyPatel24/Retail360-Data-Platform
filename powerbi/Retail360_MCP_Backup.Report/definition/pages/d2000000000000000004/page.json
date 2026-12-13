@@ -5,5 +5,30 @@
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
-  "objects": { "background": [{ "properties": { "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#F5F7FC'" } } } } }, "transparency": { "expr": { "Literal": { "Value": "0D" } } } } }] }
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F7FB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }

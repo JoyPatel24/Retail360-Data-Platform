@@ -1,1 +1,279 @@
-{"$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json","name":"x1000000000000000006","position":{"x":778,"y":714,"z":7000,"height":300,"width":1116,"tabOrder":7000},"visual":{"visualType":"tableEx","query":{"queryState":{"Values":{"projections":[{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"fact_shipments"}},"Property":"shipment_id"}},"queryRef":"fact_shipments.shipment_id","nativeQueryRef":"Shipment ID"},{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"fact_shipments"}},"Property":"order_id"}},"queryRef":"fact_shipments.order_id","nativeQueryRef":"Order ID"},{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"fact_shipments"}},"Property":"carrier"}},"queryRef":"fact_shipments.carrier","nativeQueryRef":"Carrier"},{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"fact_shipments"}},"Property":"shipment_status"}},"queryRef":"fact_shipments.shipment_status","nativeQueryRef":"Status"},{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"fact_shipments"}},"Property":"dispatch_date"}},"queryRef":"fact_shipments.dispatch_date","nativeQueryRef":"Dispatch"},{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"fact_shipments"}},"Property":"delivery_date"}},"queryRef":"fact_shipments.delivery_date","nativeQueryRef":"Delivery"},{"field":{"Column":{"Expression":{"SourceRef":{"Entity":"fact_shipments"}},"Property":"delivery_duration_hours"}},"queryRef":"fact_shipments.delivery_duration_hours","nativeQueryRef":"Duration Hours"}]}}},"visualContainerObjects":{"background":[{"properties":{"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#FFFFFF'"}}}}}}}],"border":[{"properties":{"radius":{"expr":{"Literal":{"Value":"12D"}}},"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#E7ECF3'"}}}}}}}]},"drillFilterOtherVisuals":true}}
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "x1000000000000000006",
+  "position": {
+    "x": 778,
+    "y": 714,
+    "z": 18000,
+    "height": 300,
+    "width": 1116,
+    "tabOrder": 18000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_shipments"
+                    }
+                  },
+                  "Property": "shipment_id"
+                }
+              },
+              "queryRef": "fact_shipments.shipment_id",
+              "nativeQueryRef": "Shipment ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_shipments"
+                    }
+                  },
+                  "Property": "order_id"
+                }
+              },
+              "queryRef": "fact_shipments.order_id",
+              "nativeQueryRef": "Order ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_shipments"
+                    }
+                  },
+                  "Property": "carrier"
+                }
+              },
+              "queryRef": "fact_shipments.carrier",
+              "nativeQueryRef": "Carrier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_shipments"
+                    }
+                  },
+                  "Property": "shipment_status"
+                }
+              },
+              "queryRef": "fact_shipments.shipment_status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_shipments"
+                    }
+                  },
+                  "Property": "dispatch_date"
+                }
+              },
+              "queryRef": "fact_shipments.dispatch_date",
+              "nativeQueryRef": "Dispatch"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_shipments"
+                    }
+                  },
+                  "Property": "delivery_date"
+                }
+              },
+              "queryRef": "fact_shipments.delivery_date",
+              "nativeQueryRef": "Delivery"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_shipments"
+                    }
+                  },
+                  "Property": "delivery_duration_hours"
+                }
+              },
+              "queryRef": "fact_shipments.delivery_duration_hours",
+              "nativeQueryRef": "Duration Hours"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E7ECF3'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Shipment Details'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#202B3C'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showOptionsMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showFocusModeButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showFilterRestatementButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showDrillUpButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showDrillToggleButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showDrillDownLevelButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showDrillDownExpandButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

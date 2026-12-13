@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="48" viewBox="0 0 190 48" role="img" aria-label="Retail360">
+  <rect x="1" y="1" width="46" height="46" rx="12" fill="#367BF5"/>
+  <path d="M14 34V20l10-7 10 7v14" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 34V24h10v10M24 17v17" fill="none" stroke="#13B8A6" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="3" fill="#FFFFFF"/>
+  <text x="56" y="31" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="21" font-weight="700">RETAIL360</text>
+</svg>
