@@ -1,0 +1,12 @@
+{
+  "description": "Shipment and delivery events",
+  "format": "CSV",
+  "columns": {
+    "shipment_id": "string; unique shipment identifier",
+    "order_id": "string; references orders.order_id",
+    "carrier": "string",
+    "dispatch_timestamp": "ISO-8601 timestamp",
+    "delivery_timestamp": "ISO-8601 timestamp; blank while in transit",
+    "shipment_status": "DELIVERED or IN_TRANSIT"
+  }
+}

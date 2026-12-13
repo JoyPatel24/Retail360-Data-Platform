@@ -1,0 +1,13 @@
+{
+  "description": "Order line items",
+  "format": "CSV",
+  "columns": {
+    "order_item_id": "string; unique line identifier",
+    "order_id": "string; references orders.order_id",
+    "product_id": "string; references products.product_id",
+    "quantity": "integer",
+    "unit_price": "decimal(12,2)",
+    "discount_pct": "decimal(5,2); fraction, e.g. 0.10 = 10%",
+    "line_amount": "decimal(14,2)"
+  }
+}

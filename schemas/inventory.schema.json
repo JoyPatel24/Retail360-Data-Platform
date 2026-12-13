@@ -1,0 +1,11 @@
+{
+  "description": "Daily inventory snapshot by product and warehouse",
+  "format": "CSV",
+  "columns": {
+    "snapshot_date": "date",
+    "product_id": "string; references products.product_id",
+    "warehouse_id": "string",
+    "available_quantity": "integer; negative values intentionally rare for quarantine testing",
+    "reserved_quantity": "integer"
+  }
+}

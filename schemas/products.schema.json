@@ -1,0 +1,14 @@
+{
+  "description": "Product catalogue source extract",
+  "format": "CSV",
+  "columns": {
+    "product_id": "string; business identifier; required",
+    "product_name": "string",
+    "category": "string",
+    "brand": "string",
+    "unit_price": "decimal(12,2); INR",
+    "unit_cost": "decimal(12,2); INR",
+    "is_active": "boolean",
+    "updated_at": "ISO-8601 timestamp"
+  }
+}

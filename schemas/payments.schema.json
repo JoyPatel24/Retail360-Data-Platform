@@ -1,0 +1,13 @@
+{
+  "description": "Payment transactions",
+  "format": "CSV",
+  "columns": {
+    "payment_id": "string; unique payment identifier",
+    "order_id": "string; references orders.order_id",
+    "payment_timestamp": "ISO-8601 timestamp",
+    "payment_method": "UPI, Credit Card, Debit Card, Net Banking, Wallet",
+    "payment_status": "SUCCESS, PENDING, FAILED, REFUNDED",
+    "payment_amount": "decimal(14,2)",
+    "currency": "string; INR"
+  }
+}

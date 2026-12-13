@@ -1,0 +1,13 @@
+{
+  "description": "Order header source extract",
+  "format": "JSONL",
+  "columns": {
+    "order_id": "string; business identifier; required",
+    "customer_id": "string; references customers.customer_id",
+    "order_timestamp": "ISO-8601 timestamp",
+    "order_status": "DELIVERED, SHIPPED, PROCESSING, CANCELLED",
+    "currency": "string; INR",
+    "order_amount": "decimal(14,2)",
+    "source_updated_at": "ISO-8601 timestamp"
+  }
+}

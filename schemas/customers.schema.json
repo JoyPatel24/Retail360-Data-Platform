@@ -1,0 +1,14 @@
+{
+  "description": "Customer master source extract",
+  "format": "CSV",
+  "columns": {
+    "customer_id": "string; business identifier; required",
+    "customer_name": "string; required",
+    "email": "string; synthetic email",
+    "city": "string; may be blank intentionally",
+    "state": "string",
+    "customer_segment": "string; Consumer, Corporate, Small Business",
+    "created_at": "ISO-8601 timestamp",
+    "updated_at": "ISO-8601 timestamp"
+  }
+}

@@ -1,0 +1,2 @@
+# Phase 1 uses only Python standard library.
+# Optional: pandas>=2.0 for convenient local inspection.
