@@ -9,3 +9,9 @@
 
 # Temporary files
 ~$*
+
+# Original Databricks exports
+/Databricks file/
+
+# Original Databricks exports
+/Databricks file/
