@@ -1,0 +1,82 @@
+table _Measures
+	lineageTag: 1d7f57ae-1a7e-4be0-85ff-627273f1d8c4
+
+	measure 'Total Gross Sales' =
+			
+			SUMX(
+			    fact_sales,
+			    fact_sales[quantity] * fact_sales[unit_price]
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: f17312e7-415b-44f9-99b6-0cc80656bf18
+
+	measure 'Total Discount' =
+			
+			[Total Gross Sales] - [Net Sales]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b9fad41e-2467-4a6b-b7b5-2a95b36db566
+
+	measure 'Net Sales' =
+			
+			SUM(fact_sales[line_amount])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 82f75a23-0f7e-42cb-939e-3ff93f7f7bf6
+
+	measure 'Total Cost' =
+			
+			SUMX(
+			    fact_sales,
+			    fact_sales[quantity] * fact_sales[unit_cost]
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e1b6e7ca-ff37-4ee3-82b7-81fe58f90344
+
+	measure 'Gross Profit' =
+			
+			[Net Sales] - [Total Cost]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 18ff84fb-241e-4f64-b94c-8515ec4800b7
+
+	measure 'Profit Margin %' =
+			
+			DIVIDE(
+			    [Gross Profit],
+			    [Net Sales],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 13d65cbb-83c3-4f1a-9a59-eb9caea48cd6
+
+	measure 'Total Orders' =
+			
+			DISTINCTCOUNT(fact_sales[order_id])
+		formatString: 0
+		lineageTag: 34d557e2-89ff-4529-a2fa-cdb44272b714
+
+	measure 'Total Customers' =
+			
+			DISTINCTCOUNT(fact_sales[customer_id])
+		formatString: 0
+		lineageTag: 4001cfa7-325c-4af8-bcad-9d014333555c
+
+	column Dummy
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aef3d4dc-8423-498b-95c6-271f5298bf56
+		summarizeBy: sum
+		sourceColumn: Dummy
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Dummy = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Dummy", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+

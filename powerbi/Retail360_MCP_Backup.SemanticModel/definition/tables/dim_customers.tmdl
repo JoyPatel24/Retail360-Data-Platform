@@ -1,0 +1,148 @@
+table dim_customers
+	lineageTag: e9c92dee-9025-4440-b0a3-21c54af1a529
+
+	column customer_id
+		dataType: string
+		lineageTag: 5cb99ffb-e39f-49f7-b65d-7a83ed7283f9
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 3192a4db-b579-4e04-8a0c-49a8abd50457
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 2f8a11dd-d044-49fb-ad44-3e5951bcf8ee
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 5d5b5209-04a5-4a9e-b4d7-cd262a6306a0
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: aebd8519-1cc5-4a41-9bc6-210e4ed2aef1
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: 2c76c417-2e0a-4056-90c6-d9829f643560
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c87c4e80-79b8-4883-bf2e-1a7c29627b46
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: a481c733-957e-420b-9d40-936e96ec06eb
+			defaultHierarchy: LocalDateTable_432347a2-ca97-4551-b834-433921039cae.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 65232235-4e51-4892-aa3b-33e823150655
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_quantity_purchased
+		dataType: int64
+		formatString: 0
+		lineageTag: 9acf9838-0889-4198-9021-1b0a49fe6945
+		summarizeBy: sum
+		sourceColumn: total_quantity_purchased
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_net_sales
+		dataType: double
+		lineageTag: f91f1f14-62ae-4af9-a401-7d3bdc995208
+		summarizeBy: sum
+		sourceColumn: total_net_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_order_item_value
+		dataType: double
+		lineageTag: 93ffaa38-4e53-4878-b409-55246d4f6fb0
+		summarizeBy: sum
+		sourceColumn: average_order_item_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column first_order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7581ba4f-72da-4366-9510-0c5d48d11a58
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		variation Variation
+			isDefault
+			relationship: 286cbf3b-e05a-48ea-9480-fa8ba49c5b4a
+			defaultHierarchy: LocalDateTable_158e3692-2304-4023-9c9f-43fc3dfd4ea2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column latest_order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa5987e2-496f-43d6-b424-155b7b8fb5a8
+		summarizeBy: none
+		sourceColumn: latest_order_date
+
+		variation Variation
+			isDefault
+			relationship: b69bcba4-87cc-420a-a127-2ae6a979f398
+			defaultHierarchy: LocalDateTable_1df48306-6453-4342-bf32-a274ffe7a270.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				  Source = Databricks.Catalogs("dbc-67378cec-7940.cloud.databricks.com", "/sql/1.0/warehouses/ac282e90a014a875", [Catalog = null, Database = null, QueryTags = null, EnableAutomaticProxyDiscovery = "enabled", Implementation = "2.0", Protocol = null]),
+				  #"Navigation 1" = Source{[Name = "retail360_catalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "gold", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "dim_customers", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

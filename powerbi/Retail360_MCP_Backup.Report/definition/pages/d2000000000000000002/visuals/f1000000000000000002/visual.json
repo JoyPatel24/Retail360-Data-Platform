@@ -1,0 +1,3 @@
+{
+  "$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json","name":"f1000000000000000002","position":{"x":40,"y":28,"z":1000,"height":70,"width":1840,"tabOrder":1000},"visual":{"visualType":"textbox","objects":{"general":[{"properties":{"paragraphs":[{"textRuns":[{"value":"Retail360 | Customer Analytics","textStyle":{"fontWeight":"bold","fontSize":"18pt","fontFamily":"Segoe UI","fill":{"solid":{"color":"#202B3C"}}}}],"horizontalTextAlignment":"left"},{"textRuns":[{"value":"Enterprise Retail Intelligence","textStyle":{"fontSize":"9pt","fontFamily":"Segoe UI","fill":{"solid":{"color":"#78869A"}}}}],"horizontalTextAlignment":"left"}]}}]},"drillFilterOtherVisuals":true}
+}

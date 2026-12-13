@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "94aba07308791fd3f05e",
+  "position": { "x": 244, "y": 18, "z": 8500, "height": 74, "width": 1640, "tabOrder": 0 },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  { "value": "Retail360 | Executive Overview", "textStyle": { "fontWeight": "bold", "fontSize": "18pt", "fontFamily": "Segoe UI", "fill": { "solid": { "color": "#202B3C" } } } }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  { "value": "Enterprise Retail Intelligence", "textStyle": { "fontSize": "9pt", "fontFamily": "Segoe UI", "fill": { "solid": { "color": "#78869A" } } } }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

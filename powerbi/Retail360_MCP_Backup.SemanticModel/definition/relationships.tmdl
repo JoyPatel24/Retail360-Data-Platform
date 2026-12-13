@@ -1,0 +1,76 @@
+relationship a481c733-957e-420b-9d40-936e96ec06eb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.created_at
+	toColumn: LocalDateTable_432347a2-ca97-4551-b834-433921039cae.Date
+
+relationship 286cbf3b-e05a-48ea-9480-fa8ba49c5b4a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.first_order_date
+	toColumn: LocalDateTable_158e3692-2304-4023-9c9f-43fc3dfd4ea2.Date
+
+relationship b69bcba4-87cc-420a-a127-2ae6a979f398
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.latest_order_date
+	toColumn: LocalDateTable_1df48306-6453-4342-bf32-a274ffe7a270.Date
+
+relationship ff21bff2-fbfd-424a-9227-7f2454c01a97
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_payments.payment_timestamp
+	toColumn: LocalDateTable_f4d5e26c-9186-4690-9d48-9de51c674a62.Date
+
+relationship 7c48ee60-61f0-4a9c-9ad7-5b0c9b938029
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_sales.order_timestamp
+	toColumn: LocalDateTable_4e3aec10-fdd8-4650-9a1d-9521bf7d8eb4.Date
+
+relationship 66d0bce5-ec9f-438a-9ff2-bb8e0b98061d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_shipments.dispatch_timestamp
+	toColumn: LocalDateTable_66fc8fe9-0d9d-4e76-9182-103a39a80d59.Date
+
+relationship 1618cdba-5694-4b61-9456-70c4f9f10623
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_shipments.delivery_timestamp
+	toColumn: LocalDateTable_17ac34ee-a3cf-4287-af00-8d1d7b181d42.Date
+
+relationship 4f7939e1-492a-4e7e-867f-88d194af63ca
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_shipments.dispatch_date
+	toColumn: LocalDateTable_79c54beb-ea43-46ec-8903-779311b58572.Date
+
+relationship AutoDetected_47be2186-68a4-493c-88c5-002ccd31f011
+	fromColumn: fact_payments.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship AutoDetected_5f0a5501-9144-4d99-828d-f1093d6861e2
+	fromColumn: fact_sales.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship AutoDetected_5e0aaab0-ff25-47a2-9bde-d84879e28f05
+	fromColumn: fact_shipments.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship AutoDetected_6d212130-9aae-4545-b0b9-6dfcef763342
+	fromColumn: fact_inventory.product_id
+	toColumn: dim_products.product_id
+
+relationship AutoDetected_9ab8edcd-82cc-4619-97ef-893a5b67dcd3
+	fromColumn: fact_sales.product_id
+	toColumn: dim_products.product_id
+
+relationship 6c461c6f-cd14-9676-4c2d-61cfdaadc6ad
+	fromColumn: fact_sales.order_date
+	toColumn: DimDate.Date
+
+relationship 104d7c73-a027-95c9-23ed-d4d74e5443f6
+	fromColumn: fact_payments.payment_date
+	toColumn: DimDate.Date
+
+relationship ab195e72-f42c-015d-35cb-da815e43fbf3
+	fromColumn: fact_shipments.delivery_date
+	toColumn: DimDate.Date
+
+relationship a2788543-5afe-1504-50f8-6b94d5b0dd30
+	fromColumn: fact_inventory.snapshot_date
+	toColumn: DimDate.Date
+

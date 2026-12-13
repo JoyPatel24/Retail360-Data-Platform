@@ -1,0 +1,170 @@
+table fact_inventory
+	lineageTag: dfe53959-98d7-44f3-b14f-d52ec31ba085
+
+	column product_id
+		dataType: string
+		lineageTag: accbef8a-0325-4f76-afd9-621f52a251eb
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: edcb9e9e-9634-4c00-b051-6fcb7b7569e8
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 83638bd7-e8d0-4939-9669-c5d1c1d6d99b
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 1acd8f11-9f90-410f-be7a-73a7048a8e77
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 1d0448be-7283-4fd7-bcf1-a8832d5d9b08
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2bc5ea8f-e0c1-4ecf-851d-0ce7a500a984
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column available_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 959bc3fc-7dec-4c8c-bcd2-63b233f1b02a
+		summarizeBy: sum
+		sourceColumn: available_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column reserved_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 78151304-db49-4ed7-afc4-42fb9856bead
+		summarizeBy: sum
+		sourceColumn: reserved_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 80afd08f-e09b-426f-9879-99306e165e82
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1d2e1cdc-9acf-4dab-aa03-07ae6bba2c19
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_stock_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 42f30336-2e97-40e2-a6c8-137405daf06c
+		summarizeBy: sum
+		sourceColumn: total_stock_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column available_stock_value
+		dataType: double
+		lineageTag: bc0770c6-f7a0-45e3-abaf-20654aa88557
+		summarizeBy: sum
+		sourceColumn: available_stock_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reserved_stock_value
+		dataType: double
+		lineageTag: d61d870e-57e8-4907-b7cf-ffb63989702b
+		summarizeBy: sum
+		sourceColumn: reserved_stock_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_inventory_value
+		dataType: double
+		lineageTag: 9e072a54-b26f-44d4-99a8-8d20cf24ade1
+		summarizeBy: sum
+		sourceColumn: total_inventory_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column snapshot_year
+		dataType: int64
+		formatString: 0
+		lineageTag: ca06d6a8-c005-4054-8dc9-010e86a12f47
+		summarizeBy: sum
+		sourceColumn: snapshot_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f95071a-2282-4e01-9ad1-c4975fa11c4b
+		summarizeBy: sum
+		sourceColumn: snapshot_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ecf9997-7ebe-4bbf-94dc-9c68862514e5
+		summarizeBy: sum
+		sourceColumn: snapshot_day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_inventory = m
+		mode: import
+		source =
+				let
+				  Source = Databricks.Catalogs("dbc-67378cec-7940.cloud.databricks.com", "/sql/1.0/warehouses/ac282e90a014a875", [Catalog = null, Database = null, QueryTags = null, EnableAutomaticProxyDiscovery = "enabled", Implementation = "2.0", Protocol = null]),
+				  #"Navigation 1" = Source{[Name = "retail360_catalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "gold", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fact_inventory", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

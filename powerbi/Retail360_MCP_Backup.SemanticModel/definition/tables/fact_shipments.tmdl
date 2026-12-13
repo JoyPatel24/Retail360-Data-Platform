@@ -1,0 +1,155 @@
+table fact_shipments
+	lineageTag: 1aed4644-2eb3-4a2b-a2a0-dd430180524b
+
+	column shipment_id
+		dataType: string
+		lineageTag: c56c5328-7bc3-4ce6-82b2-53333117f3db
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: f024ad46-41aa-4fbc-bf48-6989e5bb5d0b
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 8f499d40-c4a3-4cfd-8df6-0647045fee93
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: bd6262a5-43d5-4b12-9dda-6e2e25b03cf5
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_timestamp
+		dataType: string
+		lineageTag: f200c94c-e1f7-4f22-9c15-3811a7f632e4
+		summarizeBy: none
+		sourceColumn: order_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier
+		dataType: string
+		lineageTag: 79ddf8cc-5e9f-4d64-8bfb-ac3fe9656489
+		summarizeBy: none
+		sourceColumn: carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0da7020c-22db-4790-ab5b-1c3fc76e0b56
+		summarizeBy: none
+		sourceColumn: dispatch_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 66d0bce5-ec9f-438a-9ff2-bb8e0b98061d
+			defaultHierarchy: LocalDateTable_66fc8fe9-0d9d-4e76-9182-103a39a80d59.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0d11089f-a9bf-4703-b1d8-deb077e6b1b6
+		summarizeBy: none
+		sourceColumn: delivery_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 1618cdba-5694-4b61-9456-70c4f9f10623
+			defaultHierarchy: LocalDateTable_17ac34ee-a3cf-4287-af00-8d1d7b181d42.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_status
+		dataType: string
+		lineageTag: 8f4932a1-854a-4386-91e3-be6f8b4a2c08
+		summarizeBy: none
+		sourceColumn: shipment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4dc73684-ce50-443c-8831-7c016775a09e
+		summarizeBy: none
+		sourceColumn: dispatch_date
+
+		variation Variation
+			isDefault
+			relationship: 4f7939e1-492a-4e7e-867f-88d194af63ca
+			defaultHierarchy: LocalDateTable_79c54beb-ea43-46ec-8903-779311b58572.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivery_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7ed74e04-d10c-4fd4-91d8-f5bd31399e69
+		summarizeBy: none
+		sourceColumn: delivery_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivery_duration_hours
+		dataType: double
+		lineageTag: 2028acd9-3e27-49b6-8d4d-db76058ed43d
+		summarizeBy: sum
+		sourceColumn: delivery_duration_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shipment_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e4a69d6-d41f-439a-82ce-7968898aa9c2
+		summarizeBy: sum
+		sourceColumn: shipment_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_month
+		dataType: int64
+		formatString: 0
+		lineageTag: e91bce7d-a1e7-4271-a8a2-f4f52a0b207f
+		summarizeBy: sum
+		sourceColumn: shipment_month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_shipments = m
+		mode: import
+		source =
+				let
+				  Source = Databricks.Catalogs("dbc-67378cec-7940.cloud.databricks.com", "/sql/1.0/warehouses/ac282e90a014a875", [Catalog = null, Database = null, QueryTags = null, EnableAutomaticProxyDiscovery = "enabled", Implementation = "2.0", Protocol = null]),
+				  #"Navigation 1" = Source{[Name = "retail360_catalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "gold", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fact_shipments", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

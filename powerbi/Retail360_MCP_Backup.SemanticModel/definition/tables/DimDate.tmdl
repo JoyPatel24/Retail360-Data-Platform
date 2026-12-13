@@ -1,0 +1,105 @@
+table DimDate
+	lineageTag: 4ef4fc3a-2460-4a3d-b9d7-7a13f57cdfc6
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Long Date
+		lineageTag: 006501c4-6fe8-45ef-9d6c-fc3300cc2686
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		formatString: 0
+		lineageTag: d402c46a-0337-4494-8ce0-20b35c49e080
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: ff6da490-162d-4132-882d-bfe18659f5b0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: e233778f-27fa-404d-addc-0c3e65028dde
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		lineageTag: 7d5c7352-7942-4ab2-8ace-e63929d397d2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		lineageTag: dcc09be2-451a-484b-a1ab-0c1fd6ce0255
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source = ```
+				
+				VAR AllDates =
+				    FILTER(
+				        UNION(
+				            SELECTCOLUMNS(
+				                fact_sales,
+				                "Date", fact_sales[order_date]
+				            ),
+				            SELECTCOLUMNS(
+				                fact_payments,
+				                "Date", fact_payments[payment_date]
+				            ),
+				            SELECTCOLUMNS(
+				                fact_shipments,
+				                "Date", fact_shipments[dispatch_date]
+				            ),
+				            SELECTCOLUMNS(
+				                fact_shipments,
+				                "Date", fact_shipments[delivery_date]
+				            ),
+				            SELECTCOLUMNS(
+				                fact_inventory,
+				                "Date", fact_inventory[snapshot_date]
+				            )
+				        ),
+				        NOT ISBLANK([Date])
+				    )
+				RETURN
+				    ADDCOLUMNS(
+				        CALENDAR(
+				            MINX(AllDates, [Date]),
+				            MAXX(AllDates, [Date])
+				        ),
+				        "Year", YEAR([Date]),
+				        "Quarter", "Q" & QUARTER([Date]),
+				        "Month Number", MONTH([Date]),
+				        "Month Name", FORMAT([Date], "MMMM"),
+				        "Year Month", FORMAT([Date], "YYYY-MM")
+				    )
+				
+				```
+
+	annotation PBI_Id = 4dcc7ec1123d4cc382d4974084388083
+

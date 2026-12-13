@@ -1,0 +1,289 @@
+table fact_sales
+	lineageTag: 92a1f373-28cf-4040-8b02-a4494658596c
+
+	column order_item_id
+		dataType: string
+		lineageTag: 6862a163-b410-4ac8-b258-e1b8285a941d
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 87c0808c-1bf1-4419-bd28-262099f5f91a
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 2ebcf787-c14e-469b-a431-a01fcacc1c3e
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 2a78a2d4-7f94-482b-bf59-b446c5c292b5
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 65709d45-8cbc-4a55-b9bb-d0f1ac4ab654
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 9c89a88f-7a8e-44b5-b469-0a7861cebf57
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7a9819e9-88e6-4c20-9c07-55615fc38c49
+		summarizeBy: none
+		sourceColumn: order_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 7c48ee60-61f0-4a9c-9ad7-5b0c9b938029
+			defaultHierarchy: LocalDateTable_4e3aec10-fdd8-4650-9a1d-9521bf7d8eb4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: b98ab263-07bd-40e4-801a-968bc7adbe04
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: da9c6274-a15e-4175-9c2a-d32f3c9cfbf0
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 01497ffd-3ee4-4831-b3b9-6aed3654664f
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: f859ee30-0cc5-443d-b60d-134ce58c7537
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 32891b0e-9868-4c19-9a8a-1c16e99f939c
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 342de47e-c999-43a5-877d-a02a3b5ee688
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 0a5e27ba-f4a6-4363-8e23-8df136a15fbc
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 1a62949c-a4da-41fb-be7d-e2cbee6a36ec
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dfc2288-d315-48e8-81a8-7f1b3e66f5f2
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 89065716-138f-4f34-aaf6-e77138794cfe
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_pct
+		dataType: double
+		lineageTag: 4f0b9b64-044c-44e1-b6e7-d019388a6a9c
+		summarizeBy: sum
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column line_amount
+		dataType: double
+		lineageTag: 63dc791e-16d7-462a-8615-ce33e703ce31
+		summarizeBy: sum
+		sourceColumn: line_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 560fd81e-8e10-4538-9728-f1942116c477
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6421343a-f2dc-4978-9b06-9a7ea004264a
+		summarizeBy: sum
+		sourceColumn: order_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_month
+		dataType: int64
+		formatString: 0
+		lineageTag: a8a1e1bf-393c-4b36-a0b0-0a8b0f1aca59
+		summarizeBy: sum
+		sourceColumn: order_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 24db4120-0105-4077-b4b0-a507346dc75e
+		summarizeBy: sum
+		sourceColumn: order_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 322631df-9d63-440a-bc09-25329f500899
+		summarizeBy: sum
+		sourceColumn: order_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 84705c5a-b0c0-415d-87dd-06cb10c59ecb
+		summarizeBy: sum
+		sourceColumn: order_day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales
+		dataType: double
+		lineageTag: ed61749e-ecd6-4df7-af03-f5a167fae8fd
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: af957d88-b17f-4353-850f-b4c3cb034274
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost
+		dataType: double
+		lineageTag: 00e9c1c1-94a6-475d-93ff-65f419b13ac3
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_profit
+		dataType: double
+		lineageTag: 77010f9d-3b5b-41ec-b1ce-c3e98aedc7c3
+		summarizeBy: sum
+		sourceColumn: gross_profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit_margin_pct
+		dataType: double
+		lineageTag: 42f3f308-988c-464f-83c2-b8d2f1fe1abd
+		summarizeBy: sum
+		sourceColumn: profit_margin_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				  Source = Databricks.Catalogs("dbc-67378cec-7940.cloud.databricks.com", "/sql/1.0/warehouses/ac282e90a014a875", [Catalog = null, Database = null, QueryTags = null, EnableAutomaticProxyDiscovery = "enabled", Implementation = "2.0", Protocol = null]),
+				  #"Navigation 1" = Source{[Name = "retail360_catalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "gold", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fact_sales", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

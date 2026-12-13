@@ -1,0 +1,11 @@
+# Power BI Desktop cache and local settings
+**/.pbi/
+**/cache.abf
+**/localSettings.json
+
+# Power BI binary files - keep outside Git
+*.pbix
+*.pbit
+
+# Temporary files
+~$*

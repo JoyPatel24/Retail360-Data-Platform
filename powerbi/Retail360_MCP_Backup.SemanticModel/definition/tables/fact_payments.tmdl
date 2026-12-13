@@ -1,0 +1,134 @@
+table fact_payments
+	lineageTag: 98bdc928-23bf-481f-8625-c1ea44356c8a
+
+	column payment_id
+		dataType: string
+		lineageTag: 22e3a10d-0e66-4e6d-914e-62a1ce4942fc
+		summarizeBy: none
+		sourceColumn: payment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 16ba1cfd-e6d5-4ffd-82c9-ee173679b179
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 9bbc2092-c72f-4397-a225-ce91b143d96b
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 15d0e8ea-b082-401f-9870-b1f4edfaba73
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9c2beb49-dbcd-44d3-9995-ded4cd960b4f
+		summarizeBy: none
+		sourceColumn: payment_timestamp
+
+		variation Variation
+			isDefault
+			relationship: ff21bff2-fbfd-424a-9227-7f2454c01a97
+			defaultHierarchy: LocalDateTable_f4d5e26c-9186-4690-9d48-9de51c674a62.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: ed9361f5-35a7-42e6-aeb4-5ebd70686282
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_status
+		dataType: string
+		lineageTag: 539b8871-88e9-46c8-a195-0c434ca1c430
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_amount
+		dataType: double
+		lineageTag: f9d4ed34-7a24-4286-b07a-03e41883d7bf
+		summarizeBy: sum
+		sourceColumn: payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column currency
+		dataType: string
+		lineageTag: 9ec57a47-912d-4d7d-9316-00939aab172d
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aee57801-1e09-46b5-9632-ad496769f116
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column payment_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f3fb635-8c8a-413c-8b4f-4336af880671
+		summarizeBy: sum
+		sourceColumn: payment_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 607921c1-1a95-4a80-8149-97c1e51dc4a5
+		summarizeBy: sum
+		sourceColumn: payment_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_day
+		dataType: int64
+		formatString: 0
+		lineageTag: fe3d0461-08d9-4eed-b7ab-00b67917d496
+		summarizeBy: sum
+		sourceColumn: payment_day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_payments = m
+		mode: import
+		source =
+				let
+				  Source = Databricks.Catalogs("dbc-67378cec-7940.cloud.databricks.com", "/sql/1.0/warehouses/ac282e90a014a875", [Catalog = null, Database = null, QueryTags = null, EnableAutomaticProxyDiscovery = "enabled", Implementation = "2.0", Protocol = null]),
+				  #"Navigation 1" = Source{[Name = "retail360_catalog", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "gold", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fact_payments", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

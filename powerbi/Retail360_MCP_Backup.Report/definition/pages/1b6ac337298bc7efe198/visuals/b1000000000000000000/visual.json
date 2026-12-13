@@ -1,0 +1,29 @@
+{
+  "$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name":"b1000000000000000000",
+  "position":{"x":0,"y":1079,"z":1999,"height":1,"width":1,"tabOrder":2000},
+  "visual":{
+    "visualType":"cardVisual",
+    "query":{"queryState":{"Data":{"projections":[
+      {"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"_Measures"}},"Property":"Total Gross Sales"}},"queryRef":"_Measures.Total Gross Sales","nativeQueryRef":"Total Gross Sales"},
+      {"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"_Measures"}},"Property":"Net Sales"}},"queryRef":"_Measures.Net Sales","nativeQueryRef":"Net Sales"},
+      {"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"_Measures"}},"Property":"Gross Profit"}},"queryRef":"_Measures.Gross Profit","nativeQueryRef":"Gross Profit"},
+      {"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"_Measures"}},"Property":"Profit Margin %"}},"queryRef":"_Measures.Profit Margin %","nativeQueryRef":"Profit Margin %"},
+      {"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"_Measures"}},"Property":"Total Orders"}},"queryRef":"_Measures.Total Orders","nativeQueryRef":"Total Orders"},
+      {"field":{"Measure":{"Expression":{"SourceRef":{"Entity":"_Measures"}},"Property":"Total Customers"}},"queryRef":"_Measures.Total Customers","nativeQueryRef":"Total Customers"}
+    ]}}},
+    "objects":{
+      "value":[{"properties":{"fontSize":{"expr":{"Literal":{"Value":"26D"}}},"fontFamily":{"expr":{"Literal":{"Value":"'Segoe UI Semibold'"}}}},"selector":{"id":"default"}}],
+      "label":[{"properties":{"fontSize":{"expr":{"Literal":{"Value":"11D"}}},"fontFamily":{"expr":{"Literal":{"Value":"'Segoe UI'"}}}},"selector":{"id":"default"}}],
+      "layout":[{"properties":{"paddingUniform":{"expr":{"Literal":{"Value":"10D"}}}},"selector":{"id":"default"}}],
+      "accentBar":[{"properties":{"show":{"expr":{"Literal":{"Value":"true"}}},"position":{"expr":{"Literal":{"Value":"'Top'"}}},"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#367BF5'"}}}}},"width":{"expr":{"Literal":{"Value":"3D"}}}},"selector":{"id":"default"}}],
+      "shadowCustom":[{"properties":{"show":{"expr":{"Literal":{"Value":"true"}}},"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#101B33'"}}}}},"transparency":{"expr":{"Literal":{"Value":"88D"}}},"shadowBlur":{"expr":{"Literal":{"Value":"14D"}}},"shadowDistance":{"expr":{"Literal":{"Value":"4D"}}},"position":{"expr":{"Literal":{"Value":"'Outer'"}}}},"selector":{"id":"default"}}]
+    },
+    "visualContainerObjects":{
+      "background":[{"properties":{"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#FFFFFF'"}}}}},"transparency":{"expr":{"Literal":{"Value":"0D"}}}}}],
+      "border":[{"properties":{"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#E7ECF3'"}}}}},"radius":{"expr":{"Literal":{"Value":"12D"}}},"width":{"expr":{"Literal":{"Value":"1D"}}}}}],
+      "padding":[{"properties":{"top":{"expr":{"Literal":{"Value":"10D"}}},"bottom":{"expr":{"Literal":{"Value":"10D"}}},"left":{"expr":{"Literal":{"Value":"10D"}}},"right":{"expr":{"Literal":{"Value":"10D"}}}}}]
+    },
+    "drillFilterOtherVisuals":true
+  }
+}

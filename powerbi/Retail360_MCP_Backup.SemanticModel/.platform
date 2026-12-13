@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Retail360_MCP_Backup"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bd38dec7-54db-4497-9b2b-385dd8535056"
+  }
+}
